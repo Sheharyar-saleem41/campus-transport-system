@@ -1,0 +1,211 @@
+import java.util.*;
+
+class Student {
+    String name;
+    String id;
+
+    Student(String name, String id) {
+        this.name = name;
+        this.id = id;
+    }
+
+    public void display() {
+        System.out.println("Name: " + name + " | ID: " + id);
+    }
+}
+
+class Driver {
+    String name;
+
+    Driver(String name) {
+        this.name = name;
+    }
+}
+
+class Bus {
+    String busNo;
+
+    Bus(String busNo) {
+        this.busNo = busNo;
+    }
+}
+
+public class Mavenproject9 {
+
+    static Student[] students = new Student[50];
+    static int studentCount = 0;
+
+    static Driver[] drivers = new Driver[20];
+    static int driverCount = 0;
+
+    static Bus[] buses = new Bus[20];
+    static int busCount = 0;
+
+    static Scanner sc = new Scanner(System.in);
+
+    // Method Overloading
+    public static void addStudent(String name) {
+        if (studentCount < students.length) {
+            students[studentCount++] = new Student(name, "Not Assigned");
+            System.out.println("Student Added!");
+        } else {
+            System.out.println("Student list full!");
+        }
+    }
+
+    public static void addStudent(String name, String id) {
+        if (studentCount < students.length) {
+            students[studentCount++] = new Student(name, id);
+            System.out.println("Student Added!");
+        } else {
+            System.out.println("Student list full!");
+        }
+    }
+
+    // If-Else
+    public static void addStudentMenu() {
+        System.out.print("Enter name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Add ID? (yes/no): ");
+        String choice = sc.nextLine();
+
+        if (choice.equalsIgnoreCase("yes")) {
+            System.out.print("Enter ID: ");
+            String id = sc.nextLine();
+            addStudent(name, id);
+        } else if (choice.equalsIgnoreCase("no")) {
+            addStudent(name);
+        } else {
+            System.out.println("Invalid choice!");
+        }
+    }
+
+    public static void viewStudents() {
+        if (studentCount == 0) {
+            System.out.println("No students.");
+        } else {
+            for (int i = 0; i < studentCount; i++) {
+                students[i].display();
+            }
+        }
+    }
+
+    public static void addDriver() {
+        System.out.print("Enter driver name: ");
+        String name = sc.nextLine();
+
+        if (driverCount < drivers.length) {
+            drivers[driverCount++] = new Driver(name);
+            System.out.println("Driver Added!");
+        }
+    }
+
+    public static void addBus() {
+        System.out.print("Enter bus number: ");
+        String busNo = sc.nextLine();
+
+        if (busCount < buses.length) {
+            buses[busCount++] = new Bus(busNo);
+            System.out.println("Bus Added!");
+        }
+    }
+
+    // 2D Array
+    static String[][] routes = {
+        {"Bus1", "Stop A", "Stop B"},
+        {"Bus2", "Stop C", "Stop D"}
+    };
+
+    public static void viewRoutes() {
+        for (int i = 0; i < routes.length; i++) {
+            for (int j = 0; j < routes[i].length; j++) {
+                System.out.print(routes[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    // Recursion
+    public static int countStudentsRecursive(int n) {
+        if (n == 0)
+            return 0;
+        return 1 + countStudentsRecursive(n - 1);
+    }
+
+    // Safe Input
+    public static int getIntInput() {
+        while (!sc.hasNextInt()) {
+            System.out.print("Enter valid number: ");
+            sc.next();
+        }
+        int num = sc.nextInt();
+        sc.nextLine();
+        return num;
+    }
+
+    public static void adminMenu() {
+        int choice;
+
+        do {
+            System.out.println("\n--- Admin Panel ---");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Add Driver");
+            System.out.println("4. Add Bus");
+            System.out.println("5. View Routes");
+            System.out.println("6. Count Students");
+            System.out.println("7. Exit");
+
+            choice = getIntInput();
+
+            switch (choice) {
+                case 1:
+                    addStudentMenu();
+                    break;
+                case 2:
+                    viewStudents();
+                    break;
+                case 3:
+                    addDriver();
+                    break;
+                case 4:
+                    addBus();
+                    break;
+                case 5:
+                    viewRoutes();
+                    break;
+                case 6:
+                    System.out.println("Total: " + countStudentsRecursive(studentCount));
+                    break;
+                case 7:
+                    System.out.println("Exit");
+                    break;
+                default:
+                    System.out.println("Invalid");
+            }
+
+        } while (choice != 7);
+    }
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            System.out.println("\n=== Transport System ===");
+            System.out.println("1. Admin");
+            System.out.println("2. Exit");
+
+            choice = getIntInput();
+
+            if (choice == 1) {
+                adminMenu();
+            } else if (choice == 2) {
+                System.out.println("Goodbye!");
+            } else {
+                System.out.println("Invalid!");
+            }
+
+        } while (choice != 2);
+    }
+}
